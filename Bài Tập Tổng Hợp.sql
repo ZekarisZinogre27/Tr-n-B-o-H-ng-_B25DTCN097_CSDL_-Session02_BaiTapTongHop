@@ -1,0 +1,19 @@
+CREATE DATABASE ql_muon_sach;
+USE ql_muon_sach;
+
+CREATE TABLE BOOK(
+	id_book CHAR(5) PRIMARY KEY,
+    TênSách VARCHAR(200) NOT NULL,
+    SốLượng INT CHECK (SốLượng >=0 ),
+    GiáThuê DECIMAL(10,2) DEFAULT (5000)
+);
+
+ALTER TABLE BOOK
+ADD COLUMN NgàyNhập DATETIME;
+
+CREATE TABLE BORROW_BOOKS(
+	borrow_id INT PRIMARY KEY AUTO_INCREMENT,
+    book_id CHAR(5) NOT NULL,
+    NgàyMượn DATETIME,
+    FOREIGN KEY (book_id) REFERENCES BOOK (id_book)
+);
